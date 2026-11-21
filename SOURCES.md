@@ -18,6 +18,12 @@ Sample locked by the curriculum: qty **1000**, sell bps **500** → pool receive
 
 Amounts near `2^62` stay `bigint`. `Number(MAX_AMOUNT)` is not safe.
 
+## Portability
+
+`floor(qty * sellBps / 10000)` and the rule `delivered === qty` port to any Antelope token after you change symbol, precision, and contract. **PXJ precision is always 8** in this org. EOS system token is precision 4. A memo is still not authorization on any chain.
+
+Wallet tax shrinks the recipient. DEX tax keeps the pool quote exact and charges the tax as an **extra debit**. Do not paste one formula into the other lab.
+
 ## Related labs
 
 | Lab | Topic |
